@@ -4,6 +4,7 @@
 [ext_resource type="ArrayMesh" uid="uid://cqrgdna7whk3n" path="res://Assets/170_3_PH2_CarBody.obj" id="2_gq2uh"]
 [ext_resource type="ArrayMesh" uid="uid://85gi517fuxsg" path="res://Assets/170_3_PH_Tire.obj" id="3_3x6i3"]
 [ext_resource type="Script" uid="uid://nfmh3d52fr6m" path="res://Scripts/UI/hud_txt.gd" id="4_844b2"]
+[ext_resource type="ArrayMesh" uid="uid://khi07b53xk8g" path="res://Assets/170_3_PH_Turret.obj" id="5_4pgxo"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_oajxw"]
 size = Vector3(2, 1, 5)
@@ -65,6 +66,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.25, 0, 0)
 mesh = ExtResource("3_3x6i3")
 surface_material_override/0 = SubResource("StandardMaterial3D_caoin")
 
+[node name="1703PhTurret" type="MeshInstance3D" parent="1703Ph2CarBody" unique_id=485298915]
+transform = Transform3D(-0.26754987, 0, 0, 0, -0.00094229967, -0.26784328, 0, -0.46001288, 0.00054865546, 0.0039639473, 1.7442448, -0.028134465)
+mesh = ExtResource("5_4pgxo")
+
 [node name="Camera3D" type="Camera3D" parent="." unique_id=952696114]
 transform = Transform3D(1, 0, 0, 0, 0.7606997, 0.64910406, 0, -0.64910406, 0.7606997, 0, 4.331213, 4.5360284)
 current = true
@@ -86,5 +91,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.5)
 
 [node name="1703FrontAxlePos" type="Node3D" parent="." unique_id=1011277626]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.5)
+
+[node name="1703TurretPos" type="Node3D" parent="." unique_id=396324464]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2541251, -1.5773032)
 
 [connection signal="update_values" from="." to="HUD/Text" method="_update_text"]
