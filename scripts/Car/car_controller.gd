@@ -16,11 +16,15 @@ signal update_values(String)
 @export var kinetic_friction_force: float
 @export var gear_ratios: Array[float]
 @export var max_wheel_rpm: float
+@export var slipping_enabled: bool
 @export_category("Steering")
-## Time to steer from 0 degrees to the maximum value in seconds
+## Time to turn the wheels from 0 degrees to the maximum value in seconds
 @export var steer_time: float
 ## Highest angle the wheels can be turned to in degrees
 @export var max_steering_angle: float
+## Time it takes to rotate the car by the current wheel angle in seconds
+@export var car_steer_time: float
+@export var steer_reset_enabled: bool
 
 var _throttle_state: float = 0.0
 var _wheel_rpm: float = 0.0
@@ -33,7 +37,6 @@ var _steer_input: float = 0.0
 
 func _ready() -> void:
 	pass
-	#velocity.x = -150.0
 
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
@@ -104,32 +107,41 @@ func simulate_engine(delta: float) -> void:
 func turn_wheels(delta: float) -> void:
 	if _steer_input != 0.0:
 		_steer_angle = move_toward(_steer_angle, max_steering_angle * _steer_input, delta / steer_time * max_steering_angle)
-	# Make it easier to land the angle at 0
-	elif abs(_steer_angle) <= 5.0:
+	# Make it easier to land the angle at 0 if steer reset is off
+	elif !steer_reset_enabled and abs(_steer_angle) <= 5.0:
 		_steer_angle = 0.0
+	# If steer reset is on, move the steer angle towards zero if there is no input
+	elif steer_reset_enabled:
+		_steer_angle = move_toward(_steer_angle, 0.0, delta / steer_time * max_steering_angle * 2.0)
 
 func determine_slip_state() -> void:
-	# Slipping disabled for now
-	_is_slipping = false
-	# Determine if wheels are slipping
-	#if !_is_slipping and abs(_wheel_rpm) > max_wheel_rpm:
-		#_is_slipping = true
-	#elif _is_slipping and abs(_wheel_rpm) < kinetic_friction_force:
-		#_is_slipping = false
+	if slipping_enabled:
+		if !_is_slipping and abs(_wheel_rpm) > max_wheel_rpm:
+			_is_slipping = true
+		elif _is_slipping and abs(_wheel_rpm) < kinetic_friction_force:
+			_is_slipping = false
+	else:
+		_is_slipping = false
 
 func accelerate_car() -> void:
-	# Affect acceleration by slip state
-	var accel_impact: Vector3
+	var accel_impact: Vector3 = get_forward_force() + get_cornering_force()
+	velocity += accel_impact
+
+func get_forward_force() -> Vector3:
 	if !_is_slipping:
-		accel_impact = get_wheel_translation() * get_forward() - get_forward_velocity()
+		return get_wheel_translation() * get_forward() - get_forward_velocity()
 	else:
-		accel_impact = -kinetic_friction_force * velocity.normalized()
-	# Friction
+		return -kinetic_friction_force * velocity.normalized()
+
+func get_cornering_force() -> Vector3:
 	var horizontal: Vector3 = get_forward().rotated(Vector3.UP, deg_to_rad(-90))
 	var slip_motion: Vector3 = velocity.project(horizontal)
-	accel_impact += -slip_motion
-	velocity += accel_impact
+	if !_is_slipping:
+		return -slip_motion
+	else:
+		# TODO: return kinetic friction force projected in direction of slip_motion
+		return Vector3.ZERO
 	
 func steer_car(delta: float) -> void:
 	if velocity.length_squared() > 0.0:
-		rotation_degrees.y += _steer_angle * delta * 1.75
+		rotation_degrees.y += _steer_angle * delta * car_steer_time

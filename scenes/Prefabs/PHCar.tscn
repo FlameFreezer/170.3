@@ -37,6 +37,8 @@ gear_ratios = Array[float]([-50.0, -100.0, 100.0, 50.0, 25.0, 10.0])
 max_wheel_rpm = 350.0
 steer_time = 1.5
 max_steering_angle = 30.0
+car_steer_time = 1.75
+steer_reset_enabled = true
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2110563621]
 shape = SubResource("BoxShape3D_oajxw")
