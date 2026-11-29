@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://sl57mrb0qvww"]
+
+[ext_resource type="Script" uid="uid://bjgv2hp14gx7d" path="res://Scripts/Car/car_controller.gd" id="1_pmd3s"]
+[ext_resource type="ArrayMesh" uid="uid://3qh4afgqqnrb" path="res://Assets/170_3_PH_EnemyCarBody.obj" id="2_1bclt"]
+[ext_resource type="ArrayMesh" uid="uid://85gi517fuxsg" path="res://Assets/170_3_PH_Tire.obj" id="3_q3ixe"]
+[ext_resource type="Script" uid="uid://nfmh3d52fr6m" path="res://Scripts/UI/hud_txt.gd" id="5_qeucl"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_oajxw"]
+size = Vector3(2, 1, 5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ynk2d"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1a7xp"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xf787"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_caoin"]
+albedo_color = Color(0, 0, 0, 1)
+
+[node name="PHCar" type="CharacterBody3D" unique_id=88021085]
+script = ExtResource("1_pmd3s")
+throttle_force = 500.0
+max_engine_rpm = 10000.0
+engine_spindown_rate = 500.0
+wheel_diameter = 0.5
+wheel_spindown_rate = 1.0
+handbrake_power = 100.0
+static_friction_force = 1000.0
+kinetic_friction_force = 250.0
+gear_ratios = Array[float]([-50.0, -100.0, 100.0, 50.0, 25.0, 10.0])
+steer_time = 1.5
+max_steering_angle = 30.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2110563621]
+shape = SubResource("BoxShape3D_oajxw")
+
+[node name="1703Ph2CarBody" type="MeshInstance3D" parent="." unique_id=1837564033]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.49327415, 0.29302418)
+mesh = ExtResource("2_1bclt")
+
+[node name="1703PhTireFrontLeft" type="MeshInstance3D" parent="1703Ph2CarBody" unique_id=367701499]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.255, 0, -2.5)
+mesh = ExtResource("3_q3ixe")
+surface_material_override/0 = SubResource("StandardMaterial3D_ynk2d")
+
+[node name="1703PhTireFrontRight" type="MeshInstance3D" parent="1703Ph2CarBody" unique_id=1727197525]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.25, 0, -2.5)
+mesh = ExtResource("3_q3ixe")
+surface_material_override/0 = SubResource("StandardMaterial3D_1a7xp")
+
+[node name="1703PhTireBackLeft" type="MeshInstance3D" parent="1703Ph2CarBody" unique_id=318854468]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.255, 0, 0)
+mesh = ExtResource("3_q3ixe")
+surface_material_override/0 = SubResource("StandardMaterial3D_xf787")
+
+[node name="1703PhTireBackRight" type="MeshInstance3D" parent="1703Ph2CarBody" unique_id=846160020]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.25, 0, 0)
+mesh = ExtResource("3_q3ixe")
+surface_material_override/0 = SubResource("StandardMaterial3D_caoin")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=952696114]
+transform = Transform3D(1, 0, 0, 0, 0.7606997, 0.64910406, 0, -0.64910406, 0.7606997, 0, 4.331213, 4.5360284)
+current = true
+
+[node name="HUD" type="Control" parent="." unique_id=594348716]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Text" type="Label" parent="HUD" unique_id=1056205871]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+script = ExtResource("5_qeucl")
+
+[node name="1703RearAxlePos" type="Node3D" parent="." unique_id=1459796571]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.5)
+
+[node name="1703FrontAxlePos" type="Node3D" parent="." unique_id=1011277626]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.5)
+
+[connection signal="update_values" from="." to="HUD/Text" method="_update_text"]
