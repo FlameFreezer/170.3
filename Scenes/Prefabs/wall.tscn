@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://ccsy0cxlfykp7"]
 
+[ext_resource type="Script" uid="uid://dtqsd0qcpvd80" path="res://Scripts/Terrain/wall.gd" id="1_siphk"]
+
 [sub_resource type="BoxMesh" id="BoxMesh_oajxw"]
 size = Vector3(1, 5, 10)
 
@@ -9,13 +11,15 @@ size = Vector3(1, 5, 10)
 noise = SubResource("FastNoiseLite_b4g07")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_oajxw"]
-albedo_color = Color(0.78431374, 0.78431374, 0.78431374, 1)
+resource_local_to_scene = true
 roughness_texture = SubResource("NoiseTexture2D_le341")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_oajxw"]
 size = Vector3(1, 5, 10)
 
-[node name="Wall" type="StaticBody3D" unique_id=1844512076]
+[node name="Wall" type="StaticBody3D" unique_id=1844512076 node_paths=PackedStringArray("mesh")]
+script = ExtResource("1_siphk")
+mesh = NodePath("MeshInstance3D")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=63125719]
 mesh = SubResource("BoxMesh_oajxw")
