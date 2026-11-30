@@ -57,5 +57,3 @@ mesh = SubResource("BoxMesh_oajxw")
 
 [node name="PHCar" parent="." unique_id=88021085 instance=ExtResource("2_ivdt8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1156666, 0)
-engine_spindown_rate = 2000.0
-steer_time = 0.75
