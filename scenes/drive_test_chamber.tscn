@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://ccvhph1gnwwti" path="res://Scenes/Prefabs/floor_tile.tscn" id="1_4mfdp"]
 [ext_resource type="PackedScene" uid="uid://bkx6w4rf3e4w0" path="res://Scenes/Prefabs/PHCar.tscn" id="2_ivdt8"]
 [ext_resource type="PackedScene" uid="uid://ccsy0cxlfykp7" path="res://Scenes/Prefabs/wall.tscn" id="3_0gk7a"]
+[ext_resource type="PackedScene" uid="uid://sl57mrb0qvww" path="res://Scenes/Prefabs/EnemyCar.tscn" id="4_7hm56"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_4mfdp"]
 friction = 0.0
@@ -119,3 +120,18 @@ color = Color(0.69, 0.25530002, 0.25530002, 1)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1175984163]
 environment = SubResource("Environment_0gk7a")
+
+[node name="EnemyCar" parent="." unique_id=1135998826 instance=ExtResource("4_7hm56")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.920013, 0.49327415, -19.338474)
+
+[node name="EnemyCar2" parent="." unique_id=1360985815 instance=ExtResource("4_7hm56")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45.035828, 0.49327415, -65.48761)
+
+[node name="EnemyCar3" parent="." unique_id=593635431 instance=ExtResource("4_7hm56")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.542877, 0.49327415, 23.764606)
+
+[node name="EnemyCar4" parent="." unique_id=351470021 instance=ExtResource("4_7hm56")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.661188, 0.49327415, 49.441673)
+
+[node name="EnemyCar5" parent="." unique_id=311578059 instance=ExtResource("4_7hm56")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -60.93608, 0.49327415, 6.448456)

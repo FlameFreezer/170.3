@@ -19,7 +19,7 @@ albedo_color = Color(0, 0, 0, 1)
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_caoin"]
 albedo_color = Color(0, 0, 0, 1)
 
-[node name="EnemyCar" type="RigidBody3D" unique_id=1135998826]
+[node name="EnemyCar" type="RigidBody3D" unique_id=1135998826 groups=["enemy_cars"]]
 script = ExtResource("1_gvyd0")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2110563621]
