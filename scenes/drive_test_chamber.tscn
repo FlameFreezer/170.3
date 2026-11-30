@@ -61,10 +61,10 @@ mesh = SubResource("BoxMesh_oajxw")
 [node name="PHCar" parent="." unique_id=88021085 instance=ExtResource("2_ivdt8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1156666, 0)
 
-[node name="EnemyCar" parent="." unique_id=1135998826 instance=ExtResource("3_ivdt8")]
+[node name="EnemyCar" parent="." unique_id=1135998826 groups=["enemy_cars"] instance=ExtResource("3_ivdt8")]
 transform = Transform3D(-0.77371496, 0, -0.63353384, 0, 1, 0, 0.63353384, 0, -0.77371496, -12.4053335, 0.75534856, -14.100078)
 freeze = true
 
-[node name="EnemyCar2" parent="." unique_id=271748593 instance=ExtResource("3_ivdt8")]
+[node name="EnemyCar2" parent="." unique_id=271748593 groups=["enemy_cars"] instance=ExtResource("3_ivdt8")]
 transform = Transform3D(-0.71415913, 0, 0.699983, 0, 1, 0, -0.699983, 0, -0.71415913, 24.220966, 1.5106971, -13.335309)
 freeze = true

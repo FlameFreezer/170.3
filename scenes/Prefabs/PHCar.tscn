@@ -5,6 +5,7 @@
 [ext_resource type="ArrayMesh" uid="uid://85gi517fuxsg" path="res://Assets/170_3_PH_Tire.obj" id="3_3x6i3"]
 [ext_resource type="Script" uid="uid://nfmh3d52fr6m" path="res://Scripts/UI/hud_txt.gd" id="4_844b2"]
 [ext_resource type="ArrayMesh" uid="uid://khi07b53xk8g" path="res://Assets/170_3_PH_Turret.obj" id="5_4pgxo"]
+[ext_resource type="Script" uid="uid://chho6521esryd" path="res://Scripts/Car/player_camera.gd" id="5_qecnx"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_oajxw"]
 size = Vector3(2, 1, 5)
@@ -74,6 +75,8 @@ mesh = ExtResource("5_4pgxo")
 [node name="Camera3D" type="Camera3D" parent="." unique_id=952696114]
 transform = Transform3D(1, 0, 0, 0, 0.7606997, 0.64910406, 0, -0.64910406, 0.7606997, 0, 4.331213, 4.5360284)
 current = true
+script = ExtResource("5_qecnx")
+circleRadius = 5.0
 
 [node name="HUD" type="Control" parent="." unique_id=594348716]
 layout_mode = 3

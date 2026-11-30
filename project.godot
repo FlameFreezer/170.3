@@ -20,6 +20,10 @@ config/icon="res://icon.svg"
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
+[global_group]
+
+enemy_cars="Rigid bodies that should be detected for the targeting system"
+
 [input]
 
 throttle={
