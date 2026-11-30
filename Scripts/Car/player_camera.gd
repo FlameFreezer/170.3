@@ -8,6 +8,5 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	for enemy in self.get_tree().get_nodes_in_group('enemy_cars'):
-		print(self.unproject_position(enemy.global_position))
-		#if self.unproject_position(enemy.global_position).distance_to(self.get_viewport().size / 2) <= circleRadius:
-			#print("Locking on enemy")
+		if self.unproject_position(enemy.global_position).distance_to(self.get_viewport().size / 2) <= circleRadius:
+			print("Locking on enemy")

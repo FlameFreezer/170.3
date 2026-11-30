@@ -76,7 +76,7 @@ mesh = ExtResource("5_4pgxo")
 transform = Transform3D(1, 0, 0, 0, 0.7606997, 0.64910406, 0, -0.64910406, 0.7606997, 0, 4.331213, 4.5360284)
 current = true
 script = ExtResource("5_qecnx")
-circleRadius = 5.0
+circleRadius = 500.0
 
 [node name="HUD" type="Control" parent="." unique_id=594348716]
 layout_mode = 3
