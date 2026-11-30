@@ -13,9 +13,10 @@ signal update_values(String)
 @export var handbrake_power: float
 ## Max static friction force that can be applied
 @export var static_friction_force: float
+## Amount of kinetic friction force applied while car is slipping
 @export var kinetic_friction_force: float
+## List of gear ratios the car uses
 @export var gear_ratios: Array[float]
-@export var max_wheel_rpm: float
 @export var slipping_enabled: bool
 @export_category("Steering")
 ## Time to turn the wheels from 0 degrees to the maximum value in seconds
@@ -24,6 +25,7 @@ signal update_values(String)
 @export var max_steering_angle: float
 ## Time it takes to rotate the car by the current wheel angle in seconds
 @export var car_steer_time: float
+## Whether to have the car's steering angle return to zero if no steer input is provided
 @export var steer_reset_enabled: bool
 
 var _throttle_state: float = 0.0
@@ -34,6 +36,7 @@ var _current_gear_ratio_index: int = 2
 var _is_slipping: bool = false
 var _steer_angle: float = 0.0
 var _steer_input: float = 0.0
+var _time_since_throttle_press: float = 0.0
 
 func _ready() -> void:
 	pass
@@ -47,8 +50,6 @@ func _physics_process(delta: float) -> void:
 	turn_wheels(delta)
 	
 	simulate_engine(delta)
-	
-	determine_slip_state()
 	
 	accelerate_car()
 	
@@ -68,7 +69,7 @@ func get_forward() -> Vector3:
 	return transform.basis * Vector3.FORWARD
 
 func get_forward_velocity() -> Vector3:
-	return get_forward() * velocity.dot(get_forward())
+	return velocity.project(get_forward())
 
 func get_wheel_translation() -> float:
 	return wheel_diameter * PI * _wheel_rpm / 60.0
@@ -93,11 +94,19 @@ func read_input() -> void:
 		
 
 func simulate_engine(delta: float) -> void:
-	# Apply throttle to the engine
-	_engine_rpm = move_toward(_engine_rpm, max_engine_rpm, _throttle_state * throttle_force * delta)
 	# Spindown the engine if throttle is not in
 	if _throttle_state == 0.0:
-		_engine_rpm = move_toward(_engine_rpm, 0.0, (engine_spindown_rate + _handbrake_state * handbrake_power * abs(get_gear_ratio())) * delta)
+		_engine_rpm = move_toward(_engine_rpm, 0.0, engine_spindown_rate * abs(get_gear_ratio()) * delta)
+		_time_since_throttle_press = 0.0
+	# Apply throttle to the engine
+	else:
+		if _time_since_throttle_press == 0.0:
+			_time_since_throttle_press = _engine_rpm * _engine_rpm / throttle_force
+			if _time_since_throttle_press == 0.0:
+				_time_since_throttle_press += delta
+		else:
+			_time_since_throttle_press += delta
+		_engine_rpm = min(throttle_force * pow(_time_since_throttle_press, 0.5), max_engine_rpm)
 	# Set wheel rpm to ratio of engine rpm
 	if _handbrake_state == 0.0:
 		_wheel_rpm = _engine_rpm / get_gear_ratio()
@@ -114,33 +123,36 @@ func turn_wheels(delta: float) -> void:
 	elif steer_reset_enabled:
 		_steer_angle = move_toward(_steer_angle, 0.0, delta / steer_time * max_steering_angle * 2.0)
 
-func determine_slip_state() -> void:
+func determine_slip_state(force_requested: Vector3) -> void:
 	if slipping_enabled:
-		if !_is_slipping and abs(_wheel_rpm) > max_wheel_rpm:
+		if !_is_slipping and force_requested.length() > static_friction_force:
 			_is_slipping = true
-		elif _is_slipping and abs(_wheel_rpm) < kinetic_friction_force:
+		elif _is_slipping and force_requested.length() < kinetic_friction_force:
 			_is_slipping = false
 	else:
 		_is_slipping = false
 
 func accelerate_car() -> void:
-	var accel_impact: Vector3 = get_forward_force() + get_cornering_force()
+	var accel_impact: Vector3 = get_wheel_force()
 	velocity += accel_impact
+	
+func get_wheel_force() -> Vector3:
+	var forward_force: Vector3 = get_forward_force()
+	var cornering_force: Vector3 = get_cornering_force()
+	var force_request: Vector3 = forward_force + cornering_force
+	determine_slip_state(force_request)
+	if _is_slipping:
+		force_request = velocity - get_wheel_translation() * get_forward()
+		return -force_request.normalized() * kinetic_friction_force
+	return get_forward_force() + get_cornering_force()
 
 func get_forward_force() -> Vector3:
-	if !_is_slipping:
-		return get_wheel_translation() * get_forward() - get_forward_velocity()
-	else:
-		return -kinetic_friction_force * velocity.normalized()
+	return get_wheel_translation() * get_forward() - get_forward_velocity()
 
 func get_cornering_force() -> Vector3:
 	var horizontal: Vector3 = get_forward().rotated(Vector3.UP, deg_to_rad(-90))
 	var slip_motion: Vector3 = velocity.project(horizontal)
-	if !_is_slipping:
-		return -slip_motion
-	else:
-		# TODO: return kinetic friction force projected in direction of slip_motion
-		return Vector3.ZERO
+	return -slip_motion
 	
 func steer_car(delta: float) -> void:
 	if velocity.length_squared() > 0.0:
