@@ -161,5 +161,5 @@ func steer_car(delta: float) -> void:
 	var opposite_angle: float = PI - inner_angle - inner_angle
 	var turn_radius: float = wheel_base * sin(inner_angle) / sin(opposite_angle)
 	var angle_change: float = utils.get_vector2(velocity).length() * delta / turn_radius
-	angle_change *= signf(_steer_angle)
+	angle_change *= signf(_steer_angle) * signf(gear_ratios[_current_gear_ratio_index])
 	rotation.y += angle_change
