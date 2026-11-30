@@ -23,8 +23,8 @@ signal update_values(String)
 @export var steer_time: float
 ## Highest angle the wheels can be turned to in degrees
 @export var max_steering_angle: float
-## Time it takes to rotate the car by the current wheel angle in seconds
-@export var car_steer_time: float
+## Distance between front and back wheels - length of the chord the wheels make on the turning circle
+@export var wheel_base: float
 ## Whether to have the car's steering angle return to zero if no steer input is provided
 @export var steer_reset_enabled: bool
 
@@ -34,6 +34,7 @@ var _engine_rpm: float = 0.0
 var _handbrake_state: float = 0.0
 var _current_gear_ratio_index: int = 2
 var _is_slipping: bool = false
+## Current angle of the front tires in degrees
 var _steer_angle: float = 0.0
 var _steer_input: float = 0.0
 var _time_since_throttle_press: float = 0.0
@@ -91,7 +92,6 @@ func read_input() -> void:
 		change_gear_ratio(-1)
 	
 	_steer_input = float(Input.is_action_pressed("steer left")) - float(Input.is_action_pressed("steer right"))
-		
 
 func simulate_engine(delta: float) -> void:
 	# Spindown the engine if throttle is not in
@@ -153,7 +153,13 @@ func get_cornering_force() -> Vector3:
 	var horizontal: Vector3 = get_forward().rotated(Vector3.UP, deg_to_rad(-90))
 	var slip_motion: Vector3 = velocity.project(horizontal)
 	return -slip_motion
-	
+
 func steer_car(delta: float) -> void:
-	if velocity.length_squared() > 0.0:
-		rotation_degrees.y += _steer_angle * delta * car_steer_time
+	if abs(_steer_angle) < 0.5:
+		return
+	var inner_angle: float = deg_to_rad(90.0 - abs(_steer_angle))
+	var opposite_angle: float = PI - inner_angle - inner_angle
+	var turn_radius: float = wheel_base * sin(inner_angle) / sin(opposite_angle)
+	var angle_change: float = utils.get_vector2(velocity).length() * delta / turn_radius
+	angle_change *= signf(_steer_angle)
+	rotation.y += angle_change
