@@ -30,7 +30,6 @@ max_engine_rpm = 10000.0
 engine_spindown_rate = 750.0
 wheel_diameter = 0.5
 wheel_spindown_rate = 150.0
-handbrake_power = 1000.0
 static_friction_force = 0.75
 kinetic_friction_force = 0.25
 gear_ratios = Array[float]([-25.0, -50.0, 50.0, 25.0, 12.5, 5.0])

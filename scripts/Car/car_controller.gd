@@ -10,7 +10,6 @@ signal update_values(String)
 ## Diameter of the wheels in meters
 @export var wheel_diameter: float
 @export var wheel_spindown_rate: float
-@export var handbrake_power: float
 ## Max static friction force that can be applied
 @export var static_friction_force: float
 ## Amount of kinetic friction force applied while car is slipping
@@ -110,8 +109,10 @@ func simulate_engine(delta: float) -> void:
 	# Set wheel rpm to ratio of engine rpm
 	if _handbrake_state == 0.0:
 		_wheel_rpm = _engine_rpm / get_gear_ratio()
+	else:
+		_wheel_rpm = 0.0
 	# Spindown wheel rpm
-	_wheel_rpm = move_toward(_wheel_rpm, 0.0, (wheel_spindown_rate + _handbrake_state * handbrake_power) * delta)
+	_wheel_rpm = move_toward(_wheel_rpm, 0.0, wheel_spindown_rate * delta)
 
 func turn_wheels(delta: float) -> void:
 	if _steer_input != 0.0:
