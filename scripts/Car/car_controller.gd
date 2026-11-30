@@ -92,7 +92,7 @@ func read_input() -> void:
 func simulate_engine(delta: float) -> void:
 	# Spindown the engine if throttle is not in
 	if _throttle_state <= 0.0:
-		_engine_rpm = move_toward(_engine_rpm, 0.0, engine_spindown_rate * delta * (1 - 2 * _throttle_state))
+		_engine_rpm = move_toward(_engine_rpm, 0.0, engine_spindown_rate * delta * (1 - 5 * _throttle_state))
 		_time_since_throttle_press = 0.0
 	# Apply throttle to the engine
 	else:
