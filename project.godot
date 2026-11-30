@@ -23,6 +23,7 @@ window/stretch/aspect="expand"
 [global_group]
 
 enemy_cars="Rigid bodies that should be detected for the targeting system"
+player=""
 
 [input]
 

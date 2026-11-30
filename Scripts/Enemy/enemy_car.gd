@@ -8,4 +8,4 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	pass
+	self.global_position = self.global_position.lerp(self.get_tree().get_first_node_in_group("player").global_position, delta / 10)
