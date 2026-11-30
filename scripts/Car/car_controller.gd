@@ -97,12 +97,12 @@ func simulate_engine(delta: float) -> void:
 	# Apply throttle to the engine
 	else:
 		if _time_since_throttle_press == 0.0:
-			_time_since_throttle_press = _engine_rpm * _engine_rpm / throttle_force
+			_time_since_throttle_press = _engine_rpm * _engine_rpm / throttle_force / throttle_force
 			if _time_since_throttle_press == 0.0:
 				_time_since_throttle_press += delta
 		else:
 			_time_since_throttle_press += delta
-		_engine_rpm = min(throttle_force * pow(_time_since_throttle_press, 0.5), max_engine_rpm)
+		_engine_rpm = min(throttle_force * sqrt(_time_since_throttle_press), max_engine_rpm)
 	# Set wheel rpm to ratio of engine rpm
 	if _handbrake_state == 0.0:
 		_wheel_rpm = _engine_rpm / get_gear_ratio()
