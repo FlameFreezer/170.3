@@ -75,10 +75,7 @@ func get_wheel_translation() -> float:
 	return wheel_diameter * PI * _wheel_rpm / 60.0
 
 func read_input() -> void:
-	if Input.is_action_pressed("throttle"):
-		_throttle_state = 1.0
-	else:
-		_throttle_state = 0.0
+	_throttle_state = float(Input.is_action_pressed("throttle")) - float(Input.is_action_pressed("engine brake"))
 	
 	if Input.is_action_pressed("handbrake"):
 		_handbrake_state = 1.0
@@ -94,8 +91,8 @@ func read_input() -> void:
 
 func simulate_engine(delta: float) -> void:
 	# Spindown the engine if throttle is not in
-	if _throttle_state == 0.0:
-		_engine_rpm = move_toward(_engine_rpm, 0.0, engine_spindown_rate * abs(get_gear_ratio()) * delta)
+	if _throttle_state <= 0.0:
+		_engine_rpm = move_toward(_engine_rpm, 0.0, engine_spindown_rate * delta * (1 - 2 * _throttle_state))
 		_time_since_throttle_press = 0.0
 	# Apply throttle to the engine
 	else:
@@ -122,7 +119,7 @@ func turn_wheels(delta: float) -> void:
 		_steer_angle = 0.0
 	# If steer reset is on, move the steer angle towards zero if there is no input
 	elif steer_reset_enabled:
-		_steer_angle = move_toward(_steer_angle, 0.0, delta / steer_time * max_steering_angle * 2.0)
+		_steer_angle = move_toward(_steer_angle, 0.0, delta / steer_time * max_steering_angle)
 
 func determine_slip_state(force_requested: Vector3) -> void:
 	if slipping_enabled:
