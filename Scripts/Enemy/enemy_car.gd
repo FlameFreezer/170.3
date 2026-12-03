@@ -1,5 +1,6 @@
-extends RigidBody3D
+class_name Enemy extends RigidBody3D
 
+@export var hp: float = 2.0
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
