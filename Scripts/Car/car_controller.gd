@@ -27,6 +27,8 @@ signal update_values(String)
 ## Whether to have the car's steering angle return to zero if no steer input is provided
 @export var steer_reset_enabled: bool
 
+@export var reticle: Control
+
 var _throttle_state: float = 0.0
 var _wheel_rpm: float = 0.0
 var _engine_rpm: float = 0.0
@@ -55,7 +57,8 @@ func _physics_process(delta: float) -> void:
 	
 	steer_car(delta)
 	
-	update_values.emit("Velocity: %v\nWheel RPM: %f\nGear Ratio Index: %d\nEngine RPM: %f\nSlipping: %s\nSteer Angle: %f" % [velocity, _wheel_rpm, _current_gear_ratio_index, _engine_rpm, utils.bool_to_string(_is_slipping), _steer_angle])
+	update_values.emit("Current gear: %d\nWheels sliding: %s\nGun locked on target: %s\n" % [get_current_gear(), utils.bool_to_string(_is_slipping), utils.bool_to_string(reticle._color == Color(1,1,0,1))])
+	#update_values.emit("Velocity: %v\nWheel RPM: %f\nGear Ratio Index: %d\nEngine RPM: %f\nSlipping: %s\nSteer Angle: %f" % [velocity, _wheel_rpm, _current_gear_ratio_index, _engine_rpm, utils.bool_to_string(_is_slipping), _steer_angle])
 	
 	move_and_slide()
 
@@ -64,6 +67,12 @@ func change_gear_ratio(shift: int) -> void:
 
 func get_gear_ratio() -> float:
 	return gear_ratios[_current_gear_ratio_index]
+
+func get_current_gear() -> int:
+	if (_current_gear_ratio_index >= 2):
+		return _current_gear_ratio_index - 1
+	else:
+		return _current_gear_ratio_index - 2
 
 func get_forward() -> Vector3:
 	return transform.basis * Vector3.FORWARD

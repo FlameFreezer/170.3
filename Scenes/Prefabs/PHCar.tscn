@@ -26,7 +26,7 @@ albedo_color = Color(0, 0, 0, 1)
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_caoin"]
 albedo_color = Color(0, 0, 0, 1)
 
-[node name="PHCar" type="CharacterBody3D" unique_id=88021085 groups=["player"]]
+[node name="PHCar" type="CharacterBody3D" unique_id=88021085 node_paths=PackedStringArray("reticle") groups=["player"]]
 script = ExtResource("1_k76lb")
 throttle_force = 3500.0
 max_engine_rpm = 10000.0
@@ -41,6 +41,7 @@ steer_time = 0.75
 max_steering_angle = 30.0
 wheel_base = 15.0
 steer_reset_enabled = true
+reticle = NodePath("HUD/AimReticle")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2110563621]
 shape = SubResource("BoxShape3D_oajxw")
@@ -87,11 +88,26 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="Text" type="Label" parent="HUD" unique_id=1056205871]
+[node name="Text_Updated" type="Label" parent="HUD" unique_id=1056205871]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
+offset_left = 540.0
+offset_top = 20.0
+offset_right = 580.0
+offset_bottom = 43.0
+horizontal_alignment = 1
 script = ExtResource("4_844b2")
+
+[node name="Text_Static" type="Label" parent="HUD" unique_id=998431452]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 230.0
+offset_bottom = 147.0
+text = "Controls:
+W/S: Accelerate/Decelerate
+A/D: Steer left/right
+J/L: Downshift/Upshift
+SPACE: Handbrake"
 
 [node name="AimReticle" type="Control" parent="HUD" unique_id=1961589654]
 anchors_preset = 0
@@ -109,4 +125,4 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.5)
 [node name="1703TurretPos" type="Node3D" parent="." unique_id=396324464]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2541251, -1.5773032)
 
-[connection signal="update_values" from="." to="HUD/Text" method="_update_text"]
+[connection signal="update_values" from="." to="HUD/Text_Updated" method="_update_text"]

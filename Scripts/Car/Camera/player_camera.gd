@@ -11,7 +11,8 @@ func _process(delta: float) -> void:
 	var detected = false
 	var enemies: Array[Node] = get_tree().get_nodes_in_group('enemy_cars')
 	for enemy: Enemy in enemies:
-		if self.unproject_position(enemy.global_position).distance_to(self.get_viewport().size / 2) <= circleRadius:
+		var angle_to_enemy: float = (enemy.global_position - self.global_position).angle_to(global_transform.basis * Vector3.FORWARD)
+		if self.unproject_position(enemy.global_position).distance_to(self.get_viewport().size / 2) <= circleRadius && angle_to_enemy < PI / 2:
 			detected = true
 			enemy.hp -= delta
 			if enemy.hp <= 0.0:

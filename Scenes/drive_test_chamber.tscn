@@ -122,16 +122,17 @@ color = Color(0.69, 0.25530002, 0.25530002, 1)
 environment = SubResource("Environment_0gk7a")
 
 [node name="EnemyCar" parent="." unique_id=1135998826 instance=ExtResource("4_7hm56")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.920013, 0.49327415, -19.338474)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -67.6504, 0.49327415, -109.93322)
+speed = 30.0
 
-[node name="EnemyCar2" parent="." unique_id=119190570 instance=ExtResource("4_7hm56")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40.02244, 0.49327415, 30.077389)
+[node name="EnemyCar2" parent="." unique_id=1025385526 instance=ExtResource("4_7hm56")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 104.199936, 0.49327415, -70.4039)
+speed = 20.0
 
-[node name="EnemyCar3" parent="." unique_id=1913986974 instance=ExtResource("4_7hm56")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 49.12561, 0.49327797, -75.35525)
+[node name="EnemyCar3" parent="." unique_id=1919945017 instance=ExtResource("4_7hm56")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -130.8376, 0.49327415, 55.13369)
+speed = 20.0
 
-[node name="EnemyCar4" parent="." unique_id=430377915 instance=ExtResource("4_7hm56")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 87.03036, 0.49327415, 26.646244)
-
-[node name="EnemyCar5" parent="." unique_id=1079142712 instance=ExtResource("4_7hm56")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.228765, 0.49327415, 66.41991)
+[node name="EnemyCar4" parent="." unique_id=1451035306 instance=ExtResource("4_7hm56")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 104.98543, 0.49327415, 64.538376)
+speed = 30.0
