@@ -59,7 +59,7 @@ func _physics_process(delta: float) -> void:
 	
 	steer_car(delta)
 	
-	update_values.emit("Current gear: %d\nWheels sliding: %s\nGun locked on target: %s\n" % [get_current_gear(), utils.bool_to_string(_is_slipping), utils.bool_to_string(reticle._color == Color(1,1,0,1))])
+	update_values.emit("Current gear: %d\nWheels sliding: %s\nGun locked on target: %s\nEnemies left: %d\n" % [get_current_gear(), utils.bool_to_string(_is_slipping), utils.bool_to_string(reticle._color == Color(1,1,0,1)), get_tree().get_node_count_in_group("enemy_cars")])
 	#update_values.emit("Velocity: %v\nWheel RPM: %f\nGear Ratio Index: %d\nEngine RPM: %f\nSlipping: %s\nSteer Angle: %f" % [velocity, _wheel_rpm, _current_gear_ratio_index, _engine_rpm, utils.bool_to_string(_is_slipping), _steer_angle])
 	
 	move_and_slide()
