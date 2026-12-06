@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bjgv2hp14gx7d" path="res://Scripts/Car/car_controller.gd" id="1_k76lb"]
 [ext_resource type="ArrayMesh" uid="uid://cqrgdna7whk3n" path="res://Assets/170_3_PH2_CarBody.obj" id="2_gq2uh"]
-[ext_resource type="ArrayMesh" uid="uid://85gi517fuxsg" path="res://Assets/170_3_PH_Tire.obj" id="3_3x6i3"]
+[ext_resource type="ArrayMesh" uid="uid://blppfkbgnt756" path="res://Assets/Tire_Centered.obj" id="3_041o0"]
 [ext_resource type="Script" uid="uid://nfmh3d52fr6m" path="res://Scripts/UI/hud_txt.gd" id="4_844b2"]
 [ext_resource type="ArrayMesh" uid="uid://khi07b53xk8g" path="res://Assets/170_3_PH_Turret.obj" id="5_4pgxo"]
 [ext_resource type="Script" uid="uid://chho6521esryd" path="res://Scripts/Car/Camera/player_camera.gd" id="5_qecnx"]
@@ -52,23 +52,23 @@ mesh = ExtResource("2_gq2uh")
 surface_material_override/0 = SubResource("StandardMaterial3D_0wfyh")
 
 [node name="1703PhTireFrontLeft" type="MeshInstance3D" parent="1703Ph2CarBody" unique_id=367701499]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.255, 0, -2.5)
-mesh = ExtResource("3_3x6i3")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.257, 0.5, -2)
+mesh = ExtResource("3_041o0")
 surface_material_override/0 = SubResource("StandardMaterial3D_ynk2d")
 
 [node name="1703PhTireFrontRight" type="MeshInstance3D" parent="1703Ph2CarBody" unique_id=1727197525]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.25, 0, -2.5)
-mesh = ExtResource("3_3x6i3")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.25, 0.5, -2)
+mesh = ExtResource("3_041o0")
 surface_material_override/0 = SubResource("StandardMaterial3D_1a7xp")
 
 [node name="1703PhTireBackLeft" type="MeshInstance3D" parent="1703Ph2CarBody" unique_id=318854468]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.255, 0, 0)
-mesh = ExtResource("3_3x6i3")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.25, 0.5, 1)
+mesh = ExtResource("3_041o0")
 surface_material_override/0 = SubResource("StandardMaterial3D_xf787")
 
 [node name="1703PhTireBackRight" type="MeshInstance3D" parent="1703Ph2CarBody" unique_id=846160020]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.25, 0, 0)
-mesh = ExtResource("3_3x6i3")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.25, 0.5, 1)
+mesh = ExtResource("3_041o0")
 surface_material_override/0 = SubResource("StandardMaterial3D_caoin")
 
 [node name="1703PhTurret" type="MeshInstance3D" parent="1703Ph2CarBody" unique_id=485298915]

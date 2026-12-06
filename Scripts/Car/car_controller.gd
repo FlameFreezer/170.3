@@ -39,6 +39,8 @@ var _is_slipping: bool = false
 var _steer_angle: float = 0.0
 var _steer_input: float = 0.0
 var _time_since_throttle_press: float = 0.0
+@onready var _left_front_wheel: MeshInstance3D = $"1703Ph2CarBody/1703PhTireFrontLeft"
+@onready var _right_front_wheel: MeshInstance3D = $"1703Ph2CarBody/1703PhTireFrontRight"
 
 func _ready() -> void:
 	pass
@@ -129,6 +131,8 @@ func turn_wheels(delta: float) -> void:
 	# If steer reset is on, move the steer angle towards zero if there is no input
 	elif steer_reset_enabled:
 		_steer_angle = move_toward(_steer_angle, 0.0, delta / steer_time * max_steering_angle)
+	_left_front_wheel.rotation_degrees.y = _steer_angle
+	_right_front_wheel.rotation_degrees.y = _steer_angle
 
 func determine_slip_state(force_requested: Vector3) -> void:
 	if slipping_enabled:
