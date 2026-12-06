@@ -1,17 +1,19 @@
 [gd_scene format=3 uid="uid://ttymonj8wi7b"]
 
-[ext_resource type="PackedScene" uid="uid://ccvhph1gnwwti" path="res://scenes/Prefabs/floor_tile.tscn" id="1_4mfdp"]
-[ext_resource type="PackedScene" uid="uid://bkx6w4rf3e4w0" path="res://scenes/Prefabs/PHCar.tscn" id="2_ivdt8"]
-[ext_resource type="PackedScene" uid="uid://ccsy0cxlfykp7" path="res://scenes/Prefabs/wall.tscn" id="3_0gk7a"]
-[ext_resource type="PackedScene" uid="uid://sl57mrb0qvww" path="res://scenes/Prefabs/EnemyCar.tscn" id="4_7hm56"]
+[ext_resource type="PackedScene" uid="uid://ccvhph1gnwwti" path="res://Scenes/Prefabs/floor_tile.tscn" id="1_4mfdp"]
+[ext_resource type="PackedScene" uid="uid://bkx6w4rf3e4w0" path="res://Scenes/Prefabs/PHCar.tscn" id="2_ivdt8"]
+[ext_resource type="PackedScene" uid="uid://ccsy0cxlfykp7" path="res://Scenes/Prefabs/wall.tscn" id="3_0gk7a"]
+[ext_resource type="PackedScene" uid="uid://sl57mrb0qvww" path="res://Scenes/Prefabs/EnemyCar.tscn" id="4_7hm56"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_4mfdp"]
 friction = 0.0
 
 [sub_resource type="Environment" id="Environment_0gk7a"]
 background_mode = 1
-background_color = Color(0.5066851, 0.3111, 0.51, 1)
 background_energy_multiplier = 1.08
+ambient_light_source = 2
+ambient_light_color = Color(0.74, 0.4144, 0.6314666, 1)
+ambient_light_energy = 0.53
 
 [node name="drive_test_chamber" type="Node3D" unique_id=776402177]
 
