@@ -42,83 +42,83 @@ transform = Transform3D(0.7071068, 0.61237246, -0.35355338, 0, 0.49999997, 0.866
 
 [node name="Wall" parent="." unique_id=1844512076 instance=ExtResource("3_0gk7a")]
 transform = Transform3D(51, 0, 0, 0, 51, 0, 0, 0, 51, -280, -100, 0)
-color = Color(0.5931336, 0.59313357, 0.59313357, 1)
+color = Color(0, 0, 0, 1)
 
 [node name="Wall2" parent="." unique_id=1642698311 instance=ExtResource("3_0gk7a")]
 transform = Transform3D(51, 0, 0, 0, 51, 0, 0, 0, 51, 280, -100, 0)
-color = Color(0.5931336, 0.59313357, 0.59313357, 1)
+color = Color(0, 0, 0, 1)
 
 [node name="Wall3" parent="." unique_id=179565503 instance=ExtResource("3_0gk7a")]
 transform = Transform3D(-2.2292809e-06, 0, 51, 0, 51, 0, -51, 0, -2.2292809e-06, 0, -100, -280)
-color = Color(0.5931336, 0.59313357, 0.59313357, 1)
+color = Color(0, 0, 0, 1)
 
 [node name="Wall4" parent="." unique_id=240977654 instance=ExtResource("3_0gk7a")]
 transform = Transform3D(-2.2292809e-06, 0, 51, 0, 51, 0, -51, 0, -2.2292809e-06, 0, -100, 280)
-color = Color(0.5931336, 0.59313357, 0.59313357, 1)
+color = Color(0, 0, 0, 1)
 
 [node name="Wall5" parent="." unique_id=1591244351 instance=ExtResource("3_0gk7a")]
 transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 150, -5, 85)
-color = Color(0.69, 0.25530002, 0.25530002, 1)
+color = Color(2.3102762e-06, 0.4386483, 0.6024099, 0.7176471)
 
 [node name="Wall6" parent="." unique_id=63095229 instance=ExtResource("3_0gk7a")]
 transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 150, -5, 35)
-color = Color(0.69, 0.25530002, 0.25530002, 1)
+color = Color(2.3102762e-06, 0.4386483, 0.6024099, 0.7176471)
 
 [node name="Wall7" parent="." unique_id=511966763 instance=ExtResource("3_0gk7a")]
 transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 150, -5, -35)
-color = Color(0.69, 0.25530002, 0.25530002, 1)
+color = Color(2.3102762e-06, 0.4386483, 0.6024099, 0.7176471)
 
 [node name="Wall8" parent="." unique_id=39109557 instance=ExtResource("3_0gk7a")]
 transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 150, -5, -85)
-color = Color(0.69, 0.25530002, 0.25530002, 1)
+color = Color(2.3102762e-06, 0.4386483, 0.6024099, 0.7176471)
 
 [node name="Wall9" parent="." unique_id=857003843 instance=ExtResource("3_0gk7a")]
 transform = Transform3D(-2.1855695e-07, 0, 5, 0, 5, 0, -5, 0, -2.1855695e-07, 35, -5, 150)
-color = Color(0.69, 0.25530002, 0.25530002, 1)
+color = Color(2.3102762e-06, 0.4386483, 0.6024099, 0.7176471)
 
 [node name="Wall10" parent="." unique_id=175326633 instance=ExtResource("3_0gk7a")]
 transform = Transform3D(-2.1855695e-07, 0, 5, 0, 5, 0, -5, 0, -2.1855695e-07, 85, -5, 150)
-color = Color(0.69, 0.25530002, 0.25530002, 1)
+color = Color(2.3102762e-06, 0.4386483, 0.6024099, 0.7176471)
 
 [node name="Wall11" parent="." unique_id=1341360375 instance=ExtResource("3_0gk7a")]
 transform = Transform3D(-2.1855695e-07, 0, 5, 0, 5, 0, -5, 0, -2.1855695e-07, -35, -5, 150)
-color = Color(0.69, 0.25530002, 0.25530002, 1)
+color = Color(2.3102762e-06, 0.4386483, 0.6024099, 0.7176471)
 
 [node name="Wall12" parent="." unique_id=1044140874 instance=ExtResource("3_0gk7a")]
 transform = Transform3D(-2.1855695e-07, 0, 5, 0, 5, 0, -5, 0, -2.1855695e-07, -85, -5, 150)
-color = Color(0.69, 0.25530002, 0.25530002, 1)
+color = Color(2.3102762e-06, 0.4386483, 0.6024099, 0.7176471)
 
 [node name="Wall13" parent="." unique_id=119042086 instance=ExtResource("3_0gk7a")]
 transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, -150, -5, 85)
-color = Color(0.69, 0.25530002, 0.25530002, 1)
+color = Color(2.3102762e-06, 0.4386483, 0.6024099, 0.7176471)
 
 [node name="Wall14" parent="." unique_id=1235917789 instance=ExtResource("3_0gk7a")]
 transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, -150, -5, 35)
-color = Color(0.69, 0.25530002, 0.25530002, 1)
+color = Color(2.3102762e-06, 0.4386483, 0.6024099, 0.7176471)
 
 [node name="Wall15" parent="." unique_id=1860972393 instance=ExtResource("3_0gk7a")]
 transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, -150, -5, -35)
-color = Color(0.69, 0.25530002, 0.25530002, 1)
+color = Color(2.3102762e-06, 0.4386483, 0.6024099, 0.7176471)
 
 [node name="Wall16" parent="." unique_id=1146052798 instance=ExtResource("3_0gk7a")]
 transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, -150, -5, -85)
-color = Color(0.69, 0.25530002, 0.25530002, 1)
+color = Color(2.3102762e-06, 0.4386483, 0.6024099, 0.7176471)
 
 [node name="Wall17" parent="." unique_id=441049374 instance=ExtResource("3_0gk7a")]
 transform = Transform3D(-2.1855695e-07, 0, 5, 0, 5, 0, -5, 0, -2.1855695e-07, -85, -5, -150)
-color = Color(0.69, 0.25530002, 0.25530002, 1)
+color = Color(2.3102762e-06, 0.4386483, 0.6024099, 0.7176471)
 
 [node name="Wall18" parent="." unique_id=630982774 instance=ExtResource("3_0gk7a")]
 transform = Transform3D(-2.1855696e-07, 0, 5, 0, 5, 0, -5, 0, -2.1855696e-07, -35, -5, -150)
-color = Color(0.69, 0.25530002, 0.25530002, 1)
+color = Color(2.3102762e-06, 0.4386483, 0.6024099, 0.7176471)
 
 [node name="Wall19" parent="." unique_id=404731407 instance=ExtResource("3_0gk7a")]
 transform = Transform3D(-2.1855695e-07, 0, 5, 0, 5, 0, -5, 0, -2.1855695e-07, 35, -5, -150)
-color = Color(0.69, 0.25530002, 0.25530002, 1)
+color = Color(2.3102762e-06, 0.4386483, 0.6024099, 0.7176471)
 
 [node name="Wall20" parent="." unique_id=215695329 instance=ExtResource("3_0gk7a")]
 transform = Transform3D(-2.1855695e-07, 0, 5, 0, 5, 0, -5, 0, -2.1855695e-07, 85, -5, -150)
-color = Color(0.69, 0.25530002, 0.25530002, 1)
+color = Color(2.3102762e-06, 0.4386483, 0.6024099, 0.7176471)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1175984163]
 environment = SubResource("Environment_0gk7a")

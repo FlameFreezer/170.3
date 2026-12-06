@@ -12,7 +12,7 @@
 size = Vector3(2, 1, 5)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0wfyh"]
-albedo_color = Color(0.73541087, 0.20021743, 0.47464514, 1)
+albedo_color = Color(0.83137256, 0.6627451, 0, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ynk2d"]
 albedo_color = Color(0, 0, 0, 1)
